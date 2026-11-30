@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinta Volcán – Librería en línea</title>
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--ink:#16202e;--mut:#5d6877;--line:#dcd8cf;--ac:#1f6f78;--acx:#fff;--sale:#c62839;--ok:#2d7a3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161e;--sf:#1a222d;--ink:#eef1f4;--mut:#9aa6b4;--line:#2c3644;--ac:#5ec1c9;--acx:#08171a;--sale:#ff6b7a;--ok:#6fd184;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161e;--sf:#1a222d;--ink:#eef1f4;--mut:#9aa6b4;--line:#2c3644;--ac:#5ec1c9;--acx:#08171a;--sale:#ff6b7a;--ok:#6fd184;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans,button,input,select{font-family:"Trebuchet MS",Verdana,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:#f6f4ef;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:700 20px "Trebuchet MS",sans-serif;margin-right:auto}
+.logo i{font-style:normal;background:#f6f4ef;color:#16202e;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+nav{display:flex;gap:4px}
+nav button,.cartbtn{background:none;border:1px solid transparent;color:inherit;padding:7px 12px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button.on{border-color:#f6f4ef}
+.cartbtn{background:var(--ac);color:var(--acx);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.promo{background:var(--sale);color:#fff;text-align:center;padding:8px 12px;font:600 14px "Trebuchet MS",sans-serif}
+.promo b{background:#fff;color:var(--sale);padding:1px 8px;border-radius:4px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:0 0 8px}
+.hero p{margin:0;max-width:60ch;color:var(--mut)}
+.tools{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:16px 0 8px}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);font-size:15px;min-width:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:22px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cover{height:130px;display:grid;place-items:center;font-size:56px;position:relative;cursor:pointer}
+.badge{position:absolute;top:8px;left:8px;background:var(--sale);color:#fff;font:700 12px "Trebuchet MS",sans-serif;padding:3px 8px;border-radius:4px}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:15px;margin:0;line-height:1.25;cursor:pointer}
+.cat{font:13px "Trebuchet MS",sans-serif;color:var(--mut)}
+.price{font:700 18px "Trebuchet MS",sans-serif}
+.price s{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+.stock{font:13px "Trebuchet MS",sans-serif;color:var(--ok)}
+.stock.low{color:var(--sale)}
+.add{margin-top:auto;background:var(--ac);color:var(--acx);border:0;padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
+.add:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font:14px "Trebuchet MS",sans-serif}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+td input{width:76px;padding:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font:700 28px "Trebuchet MS",sans-serif}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;justify-content:flex-end;align-items:flex-start}
+.ov.show{display:flex}
+.sheet{background:var(--bg);width:min(440px,100%);height:100%;overflow-y:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.modal{margin:auto;width:min(680px,calc(100% - 24px));height:auto;max-height:90%;border-radius:12px;background:var(--bg)}
+.ov.center{justify-content:center;align-items:center}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row span.e{font-size:30px}
+.row .t{flex:1;font:14px "Trebuchet MS",sans-serif}
+.qty button,.x{border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:6px;width:28px;height:28px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font:15px "Trebuchet MS",sans-serif;padding:3px 0}
+.tot.g{font-size:20px;font-weight:700}
+.cup{display:flex;gap:6px;margin:12px 0}.cup input{flex:1}
+.btn{background:var(--ac);color:var(--acx);border:0;padding:11px 16px;border-radius:8px;font-weight:700;cursor:pointer;width:100%}
+.btn.s{width:auto;background:var(--sf);color:var(--ink);border:1px solid var(--line);padding:7px 12px}
+.msg{font:13px "Trebuchet MS",sans-serif;color:var(--mut);min-height:18px}
+footer{text-align:center;color:var(--mut);padding:24px 16px;font-size:14px}
+@media (max-width:560px){.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.logo{font-size:17px}}
+.fav{position:absolute;top:4px;right:8px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--sale)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>T</i>Tinta Volcán</div>
+  <nav aria-label="Secciones">
+    <button class="on" data-v="shop">Tienda</button>
+    <button data-v="inv">Inventario</button>
+    <button data-v="ana">Analítica</button>
+    <button data-v="fav">Favoritos</button>
+    <button data-v="ord">Pedidos</button>
+    <button data-v="acc">Cuenta</button>
+  </nav>
+  <button class="cartbtn" id="cartBtn">Carrito (<span id="cn">0</span>)</button>
+</header>
+<div class="promo">Semana del lector: usa el cupón <b>VOLCAN10</b> y recibe 10 % extra. Envío gratis desde S/ 120.</div>
+
+<main>
+ <section id="shop">
+  <div class="hero">
+    <h1>Libros y mangas para leer sin prisa</h1>
+    <p>Librería en línea de Arequipa para lectores de 15 a 40 años. Busca, filtra y compra desde tu celular.</p>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar por título o autor" aria-label="Buscar productos">
+    <select id="sort" aria-label="Ordenar">
+      <option value="rel">Ordenar</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="of">Mayor descuento</option>
+    </select>
+    <select id="maxp" aria-label="Precio máximo">
+      <option value="999">Todo precio</option><option value="30">Hasta S/ 30</option><option value="50">Hasta S/ 50</option><option value="80">Hasta S/ 80</option>
+    </select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  <div id="recoBox"><h2>Recomendados para ti</h2><div class="grid" id="reco"></div></div>
+  <h2 id="ct">Catálogo</h2>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section id="inv" hidden>
+  <h2>Gestión de inventario</h2>
+  <p class="msg" style="font-size:14px">Cambia stock, precio o descuento. Los cambios se guardan en este navegador y se reflejan de inmediato en la tienda.</p>
+  <div class="panel"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Stock</th><th>Precio S/</th><th>Dscto. %</th><th>Estado</th></tr></thead><tbody id="invb"></tbody></table></div>
+  <p><button class="btn s" id="reset">Restaurar datos iniciales</button></p>
+ </section>
+
+ <section id="ana" hidden>
+  <h2>Analítica básica</h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel"><h3 style="margin-top:0">Productos más vistos</h3><div id="top"></div></div>
+  <p class="msg">Conteo local de visitas, vistas y clics. En el sitio real se conecta Google Analytics con la etiqueta gtag.js.</p>
+ </section>
+<section id="fav" hidden><h2>Tus favoritos</h2><div class="grid" id="favg"></div></section>
+ <section id="ord" hidden><h2>Historial de pedidos</h2><div id="ordl"></div></section>
+<section id="acc" hidden><h2>Cuenta y servidor Django</h2><div class="panel">
+  <p class="msg" id="srv"></p>
+  <label class="msg" for="api">URL del servidor Django (la que da el túnel)</label>
+  <input id="api" placeholder="https://xxxx.trycloudflare.com" style="width:100%">
+  <button class="btn s" id="apiSave" style="margin:8px 0 14px">Guardar y conectar</button>
+  <div id="auth"></div><p class="msg" id="amsg"></p>
+  <p class="msg"><a href="tintavolcan.apk">Descargar la app Android (APK)</a> · solo disponible si el APK se subió junto con la página.</p>
+ </div></section>
+</main>
+<footer>Tinta Volcán · Arequipa, Perú · Proyecto Laboratorios 13 y 14 – Desarrollo de Aplicaciones Empresariales</footer>
+
+<div class="ov" id="cartOv"><aside class="sheet" aria-label="Carrito"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Tu carrito</h2><button class="x" id="cartX" aria-label="Cerrar">✕</button></div><div id="cartBody"></div></aside></div>
+<div class="ov center" id="modOv"><div class="sheet modal" id="modBody"></div></div>
+
+<script>
+const PR=[
+["Cien años de soledad","Novela","García Márquez",48,10,12,"📕"],["La ciudad y los perros","Novela","Vargas Llosa",42,0,8,"📗"],["Los ríos profundos","Novela","José M. Arguedas",36,15,5,"📘"],["Conversación en La Catedral","Novela","Vargas Llosa",55,0,0,"📙"],
+["One Piece Vol. 1","Manga","Eiichiro Oda",32,0,20,"🏴‍☠️"],["Berserk Vol. 1","Manga","Kentaro Miura",58,20,6,"⚔️"],["Chainsaw Man Vol. 1","Manga","Tatsuki Fujimoto",34,0,14,"🪚"],["Spy x Family Vol. 1","Manga","Tatsuya Endo",33,10,3,"🕵️"],
+["Dune","Ciencia ficción","Frank Herbert",64,0,9,"🏜️"],["Fundación","Ciencia ficción","Isaac Asimov",45,25,7,"🪐"],["Neuromante","Ciencia ficción","William Gibson",39,0,4,"🤖"],["Fahrenheit 451","Ciencia ficción","Ray Bradbury",35,0,11,"🔥"],
+["Hábitos atómicos","Desarrollo personal","James Clear",52,15,15,"⚛️"],["El hombre en busca de sentido","Desarrollo personal","Viktor Frankl",38,0,10,"🧭"],["Piense y hágase rico","Desarrollo personal","Napoleon Hill",30,0,2,"💡"],["Mindset","Desarrollo personal","Carol Dweck",44,10,6,"🌱"],
+["Cuaderno universitario A4","Útiles","Tinta Volcán",12,0,40,"📓"],["Set de 6 resaltadores","Útiles","Tinta Volcán",18,20,25,"🖍️"],["Marcapáginas de cuero","Útiles","Taller local",15,0,18,"🔖"],["Lámpara de lectura LED","Útiles","Tinta Volcán",39,15,0,"🔦"]
+].map((a,i)=>({id:i,n:a[0],c:a[1],au:a[2],p:a[3],d:a[4],s:a[5],e:a[6]}));
+const CATS=["Todos",...new Set(PR.map(p=>p.c))],COL={"Novela":"#e9d9c3","Manga":"#f4cdd3","Ciencia ficción":"#cfdcf2","Desarrollo personal":"#d3ead8","Útiles":"#efe6b8"};
+const $=s=>document.querySelector(s),sol=n=>"S/ "+n.toFixed(2);
+let P,cart={},cat="Todos",coupon=false,A={visits:0,views:{},adds:0,searches:0};
+const ld=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+P=ld("tv_p",null)||JSON.parse(JSON.stringify(PR));A=ld("tv_a",A);A.visits++;sv("tv_a",A);
+const price=p=>p.p*(1-p.d/100);
+let FV=ld("tv_f",[]),OR=ld("tv_o",[]);
+let API=ld("tv_api",""),TK=ld("tv_tk",null),USER=ld("tv_u",""),STAFF=ld("tv_s",false);
+async function api(m,path,body,auth){const h={"Content-Type":"application/json"};if(auth&&TK)h.Authorization="Bearer "+TK;const r=await fetch(API.replace(/\/$/,"")+path,{method:m,headers:h,body:body?JSON.stringify(body):undefined});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}
+function setSrv(m,ok){$("#srv").textContent=m;$("#srv").style.color=ok?"var(--ok)":"var(--sale)"}
+function amsg(m){$("#amsg").textContent=m}
+function cmsg(m,err){$("#cartBody").insertAdjacentHTML("afterbegin",`<p class="msg" style="color:var(--${err?"sale":"ok"});font-size:15px">${m}</p>`)}
+async function loadAPI(){if(!API){setSrv("Modo sin servidor: se usa el catálogo local.");return}
+ try{const r=await api("GET","/api/products/");if(!r.ok)throw 0;
+  P=r.d.map((o,i)=>({id:i,sid:o.id,n:o.name,c:o.category,au:o.author,p:+o.price,d:o.discount,s:o.stock,e:o.emoji}));
+  sv("tv_p",P);setSrv("Servidor Django conectado ✔",1);renderShop();renderFav();if(!$("#inv").hidden)renderInv()}
+ catch(e){setSrv("No se pudo conectar con el servidor. Se usa el catálogo local.")}}
+async function loadOrders(){if(!API||!TK)return;
+ try{const r=await api("GET","/api/orders/",null,true);if(r.status==401){logout();return}
+  if(r.ok){OR=r.d.map(o=>({id:o.id,d:o.created_at.replace("T"," ").slice(0,16),t:+o.total,i:o.items,m:o.method}));sv("tv_o",OR);renderOrd()}}catch(e){}}
+async function doLogin(u,pw){if(!API){amsg("Primero guarda la URL del servidor.");return}
+ try{const r=await api("POST","/api/token/",{username:u,password:pw});if(!r.ok){amsg("Usuario o contraseña incorrectos.");return}
+  TK=r.d.access;USER=u;const me=await api("GET","/api/me/",null,true);STAFF=!!(me.d&&me.d.is_staff);
+  sv("tv_tk",TK);sv("tv_u",USER);sv("tv_s",STAFF);await loadOrders();renderAcc();amsg("Sesión iniciada.")}
+ catch(e){amsg("No se pudo conectar con el servidor.")}}
+async function doReg(u,pw){if(!API){amsg("Primero guarda la URL del servidor.");return}
+ try{const r=await api("POST","/api/register/",{username:u,password:pw});
+  if(r.status==201)await doLogin(u,pw);else amsg("No se pudo crear la cuenta (usuario repetido o contraseña de menos de 6 caracteres).")}
+ catch(e){amsg("No se pudo conectar con el servidor.")}}
+function logout(){TK=null;USER="";STAFF=false;OR=[];sv("tv_tk",null);sv("tv_u","");sv("tv_s",false);sv("tv_o",OR);renderAcc();renderOrd()}
+async function payAPI(){const pm=($("#pm")||{}).value||"Yape";
+ try{const r=await api("POST","/api/orders/",{items:Object.keys(cart).map(i=>({id:P[i].sid,qty:cart[i]})),method:pm,coupon:coupon?"VOLCAN10":""},true);
+  if(r.status==201){cart={};coupon=false;await loadAPI();await loadOrders();renderCart();cmsg(`Pedido #${r.d.id} registrado por ${sol(+r.d.total)} (${pm}).`)}
+  else if(r.status==401){logout();cmsg("Tu sesión venció. Inicia sesión de nuevo en Cuenta.",1)}
+  else cmsg((r.d&&r.d.detail)||"No se pudo registrar el pedido.",1)}
+ catch(e){cmsg("No se pudo conectar con el servidor.",1)}}
+
+function card(p){return `<article class="card"><div class="cover" style="background:${COL[p.c]};color:#222" data-o="${p.id}">${p.e}${p.d?`<span class="badge">-${p.d}%</span>`:""}<button class="fav" data-fv="${p.id}" aria-label="Favorito">${FV.includes(p.id)?"♥":"♡"}</button></div><div class="info"><span class="cat">${p.c}</span><h3 data-o="${p.id}">${p.n}</h3><span class="cat">${p.au}</span><div class="price">${sol(price(p))}${p.d?`<s>${sol(p.p)}</s>`:""}</div><span class="stock ${p.s<=5?"low":""}">${p.s?(p.s<=5?`Quedan ${p.s}`:`En stock: ${p.s}`):"Agotado"}</span><button class="add" data-a="${p.id}" ${p.s?"":"disabled"}>${p.s?"Agregar al carrito":"Sin stock"}</button></div></article>`}
+
+function reco(base){ // recomendaciones por categoría vista/en carrito, o mejores ofertas
+  const cs=new Set(Object.keys(cart).map(i=>P[i].c));if(base)cs.add(base.c);FV.forEach(i=>cs.add(P[i].c));
+  let l=P.filter(p=>p.s&&(!base||p.id!=base.id)&&!cart[p.id]);
+  const m=l.filter(p=>cs.has(p.c));
+  return (m.length?m:l.sort((a,b)=>b.d-a.d)).slice(0,4);
+}
+function renderChips(){$("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c==cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function renderShop(){
+  const q=$("#q").value.trim().toLowerCase(),mx=+$("#maxp").value,so=$("#sort").value;
+  let l=P.filter(p=>(cat=="Todos"||p.c==cat)&&price(p)<=mx&&(p.n+" "+p.au).toLowerCase().includes(q));
+  if(so=="pa")l.sort((a,b)=>price(a)-price(b));if(so=="pd")l.sort((a,b)=>price(b)-price(a));if(so=="of")l.sort((a,b)=>b.d-a.d);
+  $("#ct").textContent=`Catálogo (${l.length})`;
+  $("#grid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No hay resultados. Prueba otra palabra o quita los filtros.</div>';
+  $("#reco").innerHTML=reco().map(card).join("");
+}
+function totals(){let sub=0;for(const i in cart)sub+=price(P[i])*cart[i];const dc=coupon?sub*.1:0,net=sub-dc,env=net>=120||!net?0:10;return{sub,dc,env,tot:net+env}}
+function renderCart(){
+  const ids=Object.keys(cart);$("#cn").textContent=ids.reduce((a,i)=>a+cart[i],0);
+  const t=totals();
+  $("#cartBody").innerHTML=ids.length?ids.map(i=>`<div class="row"><span class="e">${P[i].e}</span><div class="t">${P[i].n}<br>${sol(price(P[i]))}</div><div class="qty"><button data-m="${i}" aria-label="Quitar uno">−</button> ${cart[i]} <button data-p="${i}" aria-label="Agregar uno">+</button></div></div>`).join("")+
+  `<div class="cup"><input id="cin" placeholder="Cupón" value="${coupon?"VOLCAN10":""}"><button class="btn s" id="capl">Aplicar</button></div><p class="msg" id="cmsg">${coupon?"Cupón aplicado: 10 % de descuento.":""}</p>
+  <div class="tot"><span>Subtotal</span><span>${sol(t.sub)}</span></div>${coupon?`<div class="tot"><span>Cupón</span><span>−${sol(t.dc)}</span></div>`:""}<div class="tot"><span>Envío</span><span>${t.env?sol(t.env):"Gratis"}</span></div><div class="tot g"><span>Total</span><span>${sol(t.tot)}</span></div><label class="msg" for="pm">Método de pago (simulado)</label><select id="pm" style="width:100%;margin:4px 0 12px"><option>Yape</option><option>Tarjeta</option><option>Contraentrega</option></select><button class="btn" id="pay">Finalizar compra</button>`
+  :'<div class="empty">Tu carrito está vacío. Agrega un libro desde el catálogo.</div>';
+}
+function add(i){const p=P[i];if((cart[i]||0)>=p.s)return;cart[i]=(cart[i]||0)+1;A.adds++;sv("tv_a",A);renderCart();renderShop()}
+function openMod(i){const p=P[i];A.views[i]=(A.views[i]||0)+1;sv("tv_a",A);
+  $("#modBody").innerHTML=`<div style="display:flex;justify-content:space-between"><span class="cat">${p.c}</span><button class="x" id="modX" aria-label="Cerrar">✕</button></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:8px 0"><div class="cover" style="background:${COL[p.c]};width:150px;height:150px;border-radius:10px;color:#222;cursor:default">${p.e}</div><div style="flex:1;min-width:200px"><h2 style="margin:0">${p.n}</h2><p class="cat">${p.au}</p><div class="price">${sol(price(p))}${p.d?`<s>${sol(p.p)}</s>`:""}</div><p class="stock ${p.s<=5?"low":""}">${p.s?`Disponible: ${p.s} unidades`:"Agotado"}</p><button class="add" style="padding:10px 18px" data-a="${p.id}" ${p.s?"":"disabled"}>Agregar al carrito</button> <a class="btn s" style="display:inline-block;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Mira "+p.n+" en Tinta Volcán por "+sol(price(p)))}">Compartir por WhatsApp</a></div></div><h3>También te puede interesar</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${reco(p).slice(0,3).map(r=>`<div class="card"><div class="cover" style="background:${COL[r.c]};height:80px;font-size:36px;color:#222" data-o="${r.id}">${r.e}</div><div class="info"><h3 data-o="${r.id}">${r.n}</h3><span class="price" style="font-size:15px">${sol(price(r))}</span></div></div>`).join("")}</div>`;
+  $("#modOv").classList.add("show")}
+function renderInv(){$("#invb").innerHTML=P.map(p=>`<tr><td>${p.e} ${p.n}</td><td>${p.c}</td><td><input type="number" min="0" value="${p.s}" data-f="s" data-i="${p.id}" aria-label="Stock de ${p.n}"></td><td><input type="number" min="0" step="0.5" value="${p.p}" data-f="p" data-i="${p.id}" aria-label="Precio de ${p.n}"></td><td><input type="number" min="0" max="90" value="${p.d}" data-f="d" data-i="${p.id}" aria-label="Descuento de ${p.n}"></td><td>${p.s==0?"Agotado":p.s<=5?"Stock bajo":"Normal"}</td></tr>`).join("")}
+function renderAna(){const tv=Object.values(A.views).reduce((a,b)=>a+b,0),val=P.reduce((a,p)=>a+p.s*p.p,0);
+  $("#kpis").innerHTML=[["Visitas",A.visits],["Productos vistos",tv],["Agregados al carrito",A.adds],["Búsquedas",A.searches],["Stock bajo",P.filter(p=>p.s<=5).length],["Valor del inventario",sol(val)],["Pedidos",OR.length],["Ventas",sol(OR.reduce((a,o)=>a+o.t,0))]].map(k=>`<div class="kpi"><b>${k[1]}</b>${k[0]}</div>`).join("");
+  const t=Object.entries(A.views).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $("#top").innerHTML=t.length?t.map(([i,n])=>`<div class="row"><span class="e">${P[i].e}</span><div class="t">${P[i].n}</div><b>${n}</b></div>`).join(""):'<div class="empty">Abre el detalle de un producto para ver datos aquí.</div>'}
+function renderFav(){const l=P.filter(p=>FV.includes(p.id));$("#favg").innerHTML=l.length?l.map(card).join(""):'<div class="empty">Aún no tienes favoritos. Toca el corazón de un producto.</div>'}
+function renderOrd(){$("#ordl").innerHTML=OR.length?OR.map(o=>`<div class="panel" style="margin-bottom:10px"><b>Pedido #${o.id}</b> · ${sol(o.t)}<div class="msg">${o.d} · ${o.m}</div><div>${o.i}</div></div>`).join(""):'<div class="empty">Todavía no hay pedidos. Finaliza una compra desde el carrito.</div>'}
+function renderAcc(){$("#api").value=API;
+ $("#auth").innerHTML=TK?`<p><b>Sesión iniciada como ${USER}</b>${STAFF?" (administrador)":""}</p><p class="msg">Pedidos registrados: ${OR.length}</p><button class="btn s" id="logout">Cerrar sesión</button>`
+ :`<input id="lu" placeholder="Usuario" style="width:100%;margin-bottom:8px"><input id="lp" type="password" placeholder="Contraseña" style="width:100%;margin-bottom:8px"><button class="btn s" id="login">Iniciar sesión</button> <button class="btn s" id="reg">Crear cuenta</button><p class="msg">Para comprar con el servidor necesitas iniciar sesión. Administrador de prueba: admin / admin1234.</p>`}
+function view(v){["shop","inv","ana","fav","ord","acc"].forEach(s=>$("#"+s).hidden=s!=v);if(v=="fav")renderFav();if(v=="acc")renderAcc();if(v=="ord")renderOrd();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="inv")renderInv();if(v=="ana")renderAna()}
+
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.v)view(t.dataset.v);
+  if(t.dataset.c){cat=t.dataset.c;renderChips();renderShop()}
+  if(t.dataset.a!==undefined)add(+t.dataset.a);
+  if(t.dataset.fv!==undefined){const i=+t.dataset.fv;FV=FV.includes(i)?FV.filter(x=>x!=i):[...FV,i];sv("tv_f",FV);renderShop();renderFav()}
+  if(t.dataset.o!==undefined)openMod(+t.dataset.o);
+  if(t.dataset.p!==undefined)add(+t.dataset.p);
+  if(t.dataset.m!==undefined){const i=t.dataset.m;if(--cart[i]<=0)delete cart[i];renderCart();renderShop()}
+  if(t.id=="cartBtn"){renderCart();$("#cartOv").classList.add("show")}
+  if(t.id=="cartX"||t.id=="cartOv")$("#cartOv").classList.remove("show");
+  if(t.id=="modX"||t.id=="modOv")$("#modOv").classList.remove("show");
+  if(t.id=="capl"){if($("#cin").value.trim().toUpperCase()=="VOLCAN10"){coupon=true;renderCart()}else $("#cmsg").textContent="Cupón no válido. Prueba con VOLCAN10."}
+  if(t.id=="apiSave"){API=$("#api").value.trim();sv("tv_api",API);loadAPI();loadOrders()}
+  if(t.id=="login")doLogin($("#lu").value.trim(),$("#lp").value);
+  if(t.id=="reg")doReg($("#lu").value.trim(),$("#lp").value);
+  if(t.id=="logout")logout();
+  if(t.id=="pay"&&API&&!TK){cmsg("Inicia sesión en la pestaña Cuenta para comprar.",1);return}
+  if(t.id=="pay"&&API&&TK){payAPI();return}
+  if(t.id=="pay"){const tt=totals().tot,it=Object.keys(cart).map(i=>P[i].n+" x"+cart[i]).join(", "),pm=($("#pm")||{}).value||"Yape";for(const i in cart)P[i].s-=cart[i];sv("tv_p",P);OR.unshift({id:1001+OR.length,d:new Date().toLocaleString("es-PE"),t:tt,i:it,m:pm});sv("tv_o",OR);cart={};coupon=false;renderCart();renderShop();$("#cartBody").insertAdjacentHTML("afterbegin",`<p class="msg" style="color:var(--ok);font-size:15px">Pedido #${OR[0].id} registrado por ${sol(tt)} (${pm}). El inventario se actualizó.</p>`)}
+  if(t.id=="reset"){P=JSON.parse(JSON.stringify(PR));sv("tv_p",P);FV=[];OR=[];sv("tv_f",FV);sv("tv_o",OR);renderInv();renderShop()}
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.f){const p=P[t.dataset.i];p[t.dataset.f]=Math.max(0,+t.value||0);if(p.d>90)p.d=90;sv("tv_p",P);if(API&&TK&&STAFF&&p.sid)api("PUT","/api/products/"+p.sid+"/",{stock:p.s,price:p.p,discount:p.d},true).catch(()=>{});renderInv();renderShop()}});
+let tm;$("#q").addEventListener("input",()=>{renderShop();clearTimeout(tm);tm=setTimeout(()=>{if($("#q").value){A.searches++;sv("tv_a",A)}},800)});
+$("#sort").onchange=$("#maxp").onchange=renderShop;
+renderChips();renderShop();renderCart();loadAPI();loadOrders();
+</script>
+</body>
+</html>
